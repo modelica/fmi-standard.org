@@ -478,8 +478,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div id="header">
 <h1>Functional Mock-up Interface Specification</h1>
 <div class="details">
-<span id="revnumber">version 42c56f8,</span>
-<span id="revdate">2026-11-30</span>
+<span id="revnumber">version d360524,</span>
+<span id="revdate">2026-12-01</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Contents</div>
@@ -8746,7 +8746,7 @@ The importer may call <a href="#get-and-set-variable-values"><code>fmi3Set{Varia
 For <code>calculated</code> variables a <a href="#start"><code>start</code></a> attribute must not be provided.</p>
 </div>
 <div class="paragraph">
-<p><a href="#table-definition-initial">Table 25</a> defines the allowed values for <a href="#initial"><code>initial</code></a> as combination of <a href="#causality"><code>causality</code></a> and <a href="#variability"><code>variability</code></a> and the default value if <a href="#initial"><code>initial</code></a> is not present.</p>
+<p><a href="#table-definition-initial">Table 25</a> defines the allowed values for <a href="#initial"><code>initial</code></a> depending on <a href="#causality"><code>causality</code></a> and <a href="#variability"><code>variability</code></a>, additionally it specifies the default value of the attribute if the attribute is not present.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -8883,99 +8883,73 @@ If <code>false</code>, the <a href="#continuous-state">continuous state</a> will
 </tr>
 </tbody>
 </table>
-<div class="paragraph">
-<p>If <a href="#initial"><code>initial</code></a> is not present in a type that can have that attribute, its value is defined by <a href="#table-definition-initial">Table 25</a> based on the values of <a href="#causality"><code>causality</code></a> and <a href="#variability"><code>variability</code></a> (default <span class="underline">underlined</span>):</p>
-</div>
 <table id="table-definition-initial" class="tableblock frame-all grid-all stretch">
-<caption class="title">Table 25. Definition of <a href="#initial"><code>initial</code></a>.</caption>
+<caption class="title">Table 25. Allowed and default values of <a href="#initial"><code>initial</code></a></caption>
 <colgroup>
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.667%;">
 </colgroup>
 <tbody>
 <tr>
 <th class="tableblock halign-center valign-top" rowspan="2"><p class="tableblock"><a href="#variability"><code>variability</code></a></p></th>
-<th class="tableblock halign-center valign-top" colspan="7"><p class="tableblock"><a href="#causality"><code>causality</code></a></p></th>
+<th class="tableblock halign-center valign-top" colspan="5"><p class="tableblock"><a href="#causality"><code>causality</code></a></p></th>
 </tr>
 <tr>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#structuralParameter"><code>structural Parameter</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#parameter"><code>parameter</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#calculatedParameter"><code>calculated Parameter</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#input"><code>input</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#output"><code>output</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#local"><code>local</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#independent"><code>independent</code></a></p></td>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><a href="#structuralParameter"><code>structuralParameter</code></a><br>
+<a href="#parameter"><code>parameter</code></a></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><a href="#calculatedParameter"><code>calculatedParameter</code></a></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><a href="#input"><code>input</code></a></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><a href="#output"><code>output</code></a></p></th>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><a href="#local"><code>local</code></a></p></th>
 </tr>
 <tr>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#constant"><code>constant</code></a></p></td>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><a href="#constant"><code>constant</code></a></p></th>
 <td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">exact</span></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">exact</span></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#exact"><code>exact</code></a>&#160;(default)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#exact"><code>exact</code></a>&#160;(default)</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#fixed"><code>fixed</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">exact</span></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">exact</span></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">calculated</span><br>
-approx</p></td>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><a href="#fixed"><code>fixed</code></a><br>
+<a href="#tunable"><code>tunable</code></a></p></th>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#exact"><code>exact</code></a>&#160;(default)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#calculated"><code>calculated</code></a>&#160;(default)<br>
+<a href="#approx"><code>approx</code></a></p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">calculated</span><br>
-approx</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#calculated"><code>calculated</code></a>&#160;(default)<br>
+<a href="#approx"><code>approx</code></a></p></td>
 </tr>
 <tr>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#tunable"><code>tunable</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">exact</span></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">exact</span></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">calculated</span><br>
-approx</p></td>
+<th class="tableblock halign-center valign-top"><p class="tableblock"><a href="#discrete"><code>discrete</code></a><br>
+<a href="#continuous"><code>continuous</code></a></p></th>
 <td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
 <td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">calculated</span><br>
-approx</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#discrete"><code>discrete</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">exact</span></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">calculated</span><br>
-exact<br>
-approx</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">calculated</span><br>
-exact<br>
-approx</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#continuous"><code>continuous</code></a></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">exact</span></p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">calculated</span><br>
-exact<br>
-approx</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock"><span class="underline">calculated</span><br>
-exact<br>
-approx</p></td>
-<td class="tableblock halign-center valign-top"><p class="tableblock">&#8201;&#8212;&#8201;</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#exact"><code>exact</code></a>&#160;(default)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#exact"><code>exact</code></a>&#160;(default)<br>
+<a href="#approx"><code>approx</code></a></p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"><a href="#exact"><code>exact</code></a>&#160;(default)<br>
+<a href="#approx"><code>approx</code></a></p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+Because the <a href="#independent"><code>independent</code></a> variable must not have the <a href="#initial"><code>initial</code></a> attribute, it is omitted from the table.
+</td>
+</tr>
+</table>
+</div>
 <div class="sect5">
 <h6 id="namingSection">2.4.7.5.1. Variable Naming Conventions</h6>
 <div class="paragraph">
